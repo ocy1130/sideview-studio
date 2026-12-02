@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideView Studio — TikTok OAuth Callback</title>
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;} code{background:#f0f3f6;padding:6px 10px;border-radius:6px;display:block;word-break:break-all;margin:12px 0;}</style>
+</head>
+<body>
+  <h1>SideView Studio — TikTok OAuth Callback</h1>
+  <p id="status">Checking authorization response...</p>
+  <code id="codebox"></code>
+  <script>
+    const qs = new URLSearchParams(window.location.search);
+    const code = qs.get("code");
+    const err = qs.get("error");
+    if (code) {
+      document.getElementById("status").textContent = "Authorization code received! Forwarding to local SideView CLI (localhost:8765)...";
+      document.getElementById("codebox").textContent = code;
+      window.location.href = "http://localhost:8765/callback/" + window.location.search;
+    } else if (err) {
+      document.getElementById("status").textContent = "Authorization error: " + err;
+    } else {
+      document.getElementById("status").textContent = "Ready to receive TikTok Login Kit OAuth callbacks.";
+    }
+  </script>
+</body>
+</html>
